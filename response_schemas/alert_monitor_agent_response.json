@@ -1,0 +1,38 @@
+{
+  "agent_name": "Alert Monitor Agent",
+  "agent_id": "699a45e12248bbbc86582b46",
+  "description": "Periodically checks user-configured alert conditions (Greek thresholds, OI spikes, PCR levels, IV rank, news triggers) against live market data and generates alert notifications",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "alerts": [
+      {
+        "instrument": "string",
+        "condition": "string",
+        "current_value": "string",
+        "threshold": "string",
+        "severity": "string",
+        "suggested_action": "string",
+        "timestamp": "string"
+      }
+    ],
+    "market_status": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "alerts": [
+      {
+        "instrument": "sample string",
+        "condition": "sample string",
+        "current_value": "sample string",
+        "threshold": "sample string",
+        "severity": "sample string",
+        "suggested_action": "sample string",
+        "timestamp": "sample string"
+      }
+    ],
+    "market_status": "sample string",
+    "summary": "sample string"
+  }
+}

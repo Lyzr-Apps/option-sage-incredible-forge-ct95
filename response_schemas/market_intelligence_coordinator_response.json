@@ -1,0 +1,26 @@
+{
+  "agent_name": "Market Intelligence Coordinator",
+  "agent_id": "699a45d030701b2ab68f9c2f",
+  "description": "Routes user F&O research queries to specialized sub-agents, aggregates event analysis, Greeks data, pattern insights, and strategy recommendations into a unified research brief",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "query_summary": "string",
+    "events_impact": "string",
+    "greeks_snapshot": "string",
+    "pattern_analysis": "string",
+    "strategy_recommendations": "string",
+    "overall_assessment": "string",
+    "risk_warnings": "string"
+  },
+  "example_response": {
+    "query_summary": "sample string",
+    "events_impact": "sample string",
+    "greeks_snapshot": "sample string",
+    "pattern_analysis": "sample string",
+    "strategy_recommendations": "sample string",
+    "overall_assessment": "sample string",
+    "risk_warnings": "sample string"
+  }
+}

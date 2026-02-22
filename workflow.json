@@ -1,0 +1,112 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User F&O Research Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "coordinator_agent",
+        "type": "Agent",
+        "label": "Market Intelligence Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699a45d030701b2ab68f9c2f",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "agent_type": "manager",
+        "managed_agents": [
+          "699a45bde09fdeca7d49264a",
+          "699a45be77fba476f42d9fe9",
+          "699a45be0b1942700968a9c7",
+          "699a45be0b1942700968a9c9"
+        ]
+      },
+      {
+        "id": "event_news_agent",
+        "type": "Agent",
+        "label": "Event & News Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a45bde09fdeca7d49264a",
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "agent_type": "sub-agent"
+      },
+      {
+        "id": "greeks_agent",
+        "type": "Agent",
+        "label": "Greeks & Options Chain Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a45be77fba476f42d9fe9",
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "agent_type": "sub-agent"
+      },
+      {
+        "id": "technical_agent",
+        "type": "Agent",
+        "label": "Technical Patterns Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a45be0b1942700968a9c7",
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "agent_type": "sub-agent"
+      },
+      {
+        "id": "strategy_agent",
+        "type": "Agent",
+        "label": "Strategy Synthesizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a45be0b1942700968a9c9",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.4,
+        "agent_type": "sub-agent"
+      },
+      {
+        "id": "alert_agent",
+        "type": "Agent",
+        "label": "Alert Monitor Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a45e12248bbbc86582b46",
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "agent_type": "independent",
+        "schedule_id": "699a45e7399dfadeac380dfb"
+      },
+      {
+        "id": "scheduler_node",
+        "type": "Conditional",
+        "label": "Scheduled: Every 15 min (Market Hours 9:00-15:59 IST, Mon-Fri)",
+        "nodeCategory": "conditional"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Research Brief / Alert Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "coordinator_agent" },
+      { "source": "coordinator_agent", "target": "event_news_agent" },
+      { "source": "coordinator_agent", "target": "greeks_agent" },
+      { "source": "coordinator_agent", "target": "technical_agent" },
+      { "source": "coordinator_agent", "target": "strategy_agent" },
+      { "source": "input_node", "target": "alert_agent" },
+      { "source": "alert_agent", "target": "scheduler_node" },
+      { "source": "event_news_agent", "target": "output_node" },
+      { "source": "greeks_agent", "target": "output_node" },
+      { "source": "technical_agent", "target": "output_node" },
+      { "source": "strategy_agent", "target": "output_node" },
+      { "source": "coordinator_agent", "target": "output_node" },
+      { "source": "scheduler_node", "target": "output_node" }
+    ]
+  }
+}

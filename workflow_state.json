@@ -1,0 +1,80 @@
+{
+  "project": "F&O Market Intelligence Agent Platform",
+  "created_at": "2026-02-21T23:55:00Z",
+  "agents": {
+    "market_intelligence_coordinator": {
+      "agent_id": "699a45d030701b2ab68f9c2f",
+      "name": "Market Intelligence Coordinator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "managed_agents": [
+        "699a45bde09fdeca7d49264a",
+        "699a45be77fba476f42d9fe9",
+        "699a45be0b1942700968a9c7",
+        "699a45be0b1942700968a9c9"
+      ]
+    },
+    "event_news_agent": {
+      "agent_id": "699a45bde09fdeca7d49264a",
+      "name": "Event & News Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2
+    },
+    "greeks_options_chain_agent": {
+      "agent_id": "699a45be77fba476f42d9fe9",
+      "name": "Greeks & Options Chain Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2
+    },
+    "technical_patterns_agent": {
+      "agent_id": "699a45be0b1942700968a9c7",
+      "name": "Technical Patterns Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2
+    },
+    "strategy_synthesizer_agent": {
+      "agent_id": "699a45be0b1942700968a9c9",
+      "name": "Strategy Synthesizer Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4
+    },
+    "alert_monitor_agent": {
+      "agent_id": "699a45e12248bbbc86582b46",
+      "name": "Alert Monitor Agent",
+      "type": "independent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2
+    }
+  },
+  "schedules": {
+    "alert_monitor_schedule": {
+      "schedule_id": "699a45e7399dfadeac380dfb",
+      "agent_id": "699a45e12248bbbc86582b46",
+      "cron_expression": "*/15 9-15 * * 1-5",
+      "timezone": "Asia/Kolkata",
+      "message": "Check all configured alert conditions against live market data. Report any breached thresholds for PCR, IV rank, OI changes, Greek values, and significant news events. Format each alert with instrument name, condition matched, current value, severity level (high/medium/low), and suggested action.",
+      "is_active": true,
+      "next_run_time": "2026-02-23T09:00:00+05:30"
+    }
+  },
+  "primary_agent_id": "699a45d030701b2ab68f9c2f",
+  "all_agent_ids": [
+    "699a45bde09fdeca7d49264a",
+    "699a45be77fba476f42d9fe9",
+    "699a45be0b1942700968a9c7",
+    "699a45be0b1942700968a9c9",
+    "699a45d030701b2ab68f9c2f",
+    "699a45e12248bbbc86582b46"
+  ]
+}
